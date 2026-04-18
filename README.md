@@ -142,6 +142,9 @@ Client (HTML/JS Frontend / Postman)
 
 ## 🚀 Getting Started
 
+### 🖥️ A Note on the Frontend
+This project is strictly focused on backend engineering and microservices architecture. The HTML/JS frontend included in this repository was generated via AI/external tools purely to serve as a visual client to test and demonstrate the APIs.
+
 ### Prerequisites
 - Java 17+
 - MySQL
