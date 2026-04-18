@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CloudFS</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div id="app">
+    <div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#e8eaf0;font-family:sans-serif;font-size:16px;">
+      Loading CloudFS...
+    </div>
+  </div>
+
+  <!-- Load order matters: utils → api → auth → dashboard → app boot -->
+  <script src="utils.js"></script>
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+  <script>
+    try {
+      if (isLoggedIn()) DashboardPage.render();
+      else              AuthPage.render();
+    } catch (err) {
+      document.getElementById('app').innerHTML =
+        '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;color:#fc8181;font-family:monospace;gap:12px;">' +
+        '<div style="font-size:48px">⚠️</div>' +
+        '<div style="font-size:18px;font-weight:bold;">Startup Error</div>' +
+        '<div style="background:#1e2335;padding:16px 24px;border-radius:8px;max-width:600px;word-break:break-all;">' + err.message + '</div>' +
+        '<div style="color:#8a90a8;font-size:13px;">Open DevTools (F12) → Console for details</div>' +
+        '</div>';
+      console.error('CloudFS init error:', err);
+    }
+  </script>
+</body>
+</html>
