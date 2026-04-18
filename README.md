@@ -18,7 +18,7 @@ Client (HTML/JS Frontend / Postman)
         ├────────► Folder Service
         ├────────► File Service
         └────────► Search Service
-
+```
 
 ### Key Architectural Principles
 - **Service Isolation:** Each microservice owns its own logic and responsibility
